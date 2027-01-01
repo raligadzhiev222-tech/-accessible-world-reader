@@ -1,0 +1,17 @@
+{
+  "name": "accessible-world-reader",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "An accessible, local-first document reader prototype",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "dependencies": {
+    "@spelling-creator/spellophone": "0.2.1",
+    "fflate": "0.8.4",
+    "pdfjs-dist": "6.5.438"
+  },
+  "license": "GPL-3.0-or-later"
+}

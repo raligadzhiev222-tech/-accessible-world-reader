@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Доступный мир — открытый помощник для чтения документов вслух. Файлы обрабатываются на устройстве.">
+<meta name="color-scheme" content="light dark">
+<title>Доступный мир · Чтение вслух</title>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#text">Перейти к тексту</a>
+<header><div class="brand"><div class="logo" aria-hidden="true">◉</div><div><h1>Доступный мир</h1><p>Чтение вслух без лишних сложностей.</p></div></div><div class="version">Прототип · 0.1</div></header>
+<main>
+<section class="welcome" aria-labelledby="read-title">
+<h2 id="read-title">Что будем читать?</h2>
+<p>Откройте текстовый документ или вставьте текст письма. Обработка документов происходит на устройстве.</p>
+<div class="field"><label for="file">Выберите файл (TXT, MD, DOCX, PDF, до 20 МБ)</label>
+<input id="file" type="file" accept=".txt,.md,.docx,.pdf,text/plain,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document"></div>
+<div class="row"><button id="sample" type="button" class="secondary">Пример текста</button><button id="sample-pdf" type="button" class="secondary">Пример PDF</button><button id="clear" type="button" class="secondary">Очистить текст</button></div>
+<p class="notice" id="file-help">PDF должен содержать текст, а не только скан. Пароли, сложные таблицы и распознавание сканов пока не поддерживаются.</p>
+</section>
+<section class="reading" aria-labelledby="text-title">
+<div class="section-top"><h2 id="text-title">Текст для чтения</h2><span id="counter">0 символов</span></div>
+<label class="sr-only" for="text">Текст документа или письма</label>
+<textarea id="text" rows="8" spellcheck="false" placeholder="Напечатайте или вставьте сюда текст…"></textarea>
+<div class="reading-current" id="reading-current" hidden><h3>Сейчас читается</h3><div id="chunk"></div></div>
+</section>
+<section class="controls" aria-labelledby="listen-title">
+<h2 id="listen-title">Прослушивание</h2>
+<p id="speech-info" class="notice">Используются только локальные голоса. Есть встроенные резервные голоса для русского и английского.</p>
+<div class="setting-grid"><div class="field"><label for="voice">Голос</label><select id="voice"><option value="">Поиск локальных голосов…</option></select></div>
+<div class="field"><label for="rate">Скорость: <output id="rate-value" for="rate">1,0×</output></label><input id="rate" type="range" min="0.5" max="1.8" step="0.1" value="1"></div></div>
+<div class="buttons"><button id="play" class="primary" type="button">▶ Читать</button><button id="pause" type="button" disabled>Пауза</button><button id="stop" type="button" disabled>Остановить</button></div>
+<div class="nav"><button id="prev" type="button" disabled>Предыдущий фрагмент</button><button id="next" type="button" disabled>Следующий фрагмент</button></div>
+<label for="progress" class="progress-label">Прогресс чтения <span id="progress-value">0%</span></label><progress id="progress" max="100" value="0">0%</progress>
+<p id="status" role="status" aria-live="polite" aria-atomic="true">Готово к чтению. Добавьте текст.</p>
+</section>
+<section class="appearance" aria-labelledby="appearance-title"><h2 id="appearance-title">Удобный вид</h2>
+<div class="setting-grid"><div class="field"><label for="size">Размер текста: <output for="size" id="size-value">24</output> px</label><input id="size" type="range" min="18" max="40" step="2" value="24"></div><div class="field"><label for="theme">Цветовая схема</label><select id="theme"><option value="light">Светлая</option><option value="dark">Тёмная</option><option value="contrast">Высокий контраст</option></select></div></div>
+<p>Tab — перейти к следующему элементу; Enter или пробел — нажать выбранную кнопку. Alt + P — начать или поставить на паузу, Alt + S — остановить.</p>
+</section>
+<details><summary>Конфиденциальность и ограничения</summary><p>Нет учётных записей, аналитики и серверного хранения документов. Мы не сохраняем сам текст при закрытии страницы. Используются локальные системные голоса или встроенный резервный синтезатор eSpeak NG. Голос резервного синтезатора звучит механически, но не передаёт текст в интернет. Программа не заменяет экранный диктор. Это ранняя версия: при извлечении текста из PDF и DOCX порядок сложных элементов может отличаться от оригинала.</p></details>
+</main><footer>Доступный мир · Accessible World Reader · версия 0.1 · <a href="source.zip">Исходный код</a> · <a href="third-party.html">Лицензии</a></footer>
+</body></html>
