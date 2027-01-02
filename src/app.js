@@ -96,14 +96,17 @@ function pause(){
 }
 function stop(){cancelCurrent();position=0;updateProgress();say('Чтение остановлено.');}
 function seek(delta){if(fragments.length&&available()){if(voice.value.startsWith('fallback:'))ensureAudio()?.catch(()=>{});speakAt(Math.max(0,Math.min(fragments.length-1,position+delta)));}}
-input.addEventListener('input',inputChanged);
+// Only a real edit invalidates an import; programmatic import completion calls inputChanged directly.
+input.addEventListener('input',()=>{fileEpoch++;inputChanged();});
 $('play').addEventListener('click',play);$('pause').addEventListener('click',pause);$('stop').addEventListener('click',stop);
 $('prev').addEventListener('click',()=>seek(-1));$('next').addEventListener('click',()=>seek(1));
 $('sample').addEventListener('click',()=>{fileEpoch++;$('file').value='';input.value='Добро пожаловать в Доступный мир! Это бесплатный помощник для чтения вслух. Откройте любой поддерживаемый документ или вставьте текст письма. Выберите удобный голос, скорость и размер шрифта. Вы можете читать в своём темпе.';inputChanged();input.focus();});
-$('sample-pdf').addEventListener('click',async()=>{const id=++fileEpoch;stop();$('file').value='';say('Открываю учебный PDF…');try{const res=await fetch('./sample.pdf');if(!res.ok)throw new Error('Не удалось открыть пример PDF.');const file=new File([await res.blob()],'sample.pdf',{type:'application/pdf'});const text=await extractFile(file,m=>{if(id===fileEpoch)say(m);});if(id!==fileEpoch)return;input.value=text;inputChanged();say('Учебный PDF открыт. Можно начинать чтение.');input.focus();}catch(e){if(id===fileEpoch)say(e instanceof Error?e.message:'PDF не открылся.');}});
+$('sample-pdf').addEventListener('click',async()=>{const id=++fileEpoch;stop();$('file').value='';say('Открываю учебный PDF…');try{const res=await fetch('./sample.pdf');if(id!==fileEpoch)return;if(!res.ok)throw new Error('Не удалось открыть пример PDF.');const blob=await res.blob();if(id!==fileEpoch)return;const file=new File([blob],'sample.pdf',{type:'application/pdf'});const text=await extractFile(file,m=>{if(id===fileEpoch)say(m);});if(id!==fileEpoch)return;input.value=text;inputChanged();say('Учебный PDF открыт. Можно начинать чтение.');input.focus();}catch(e){if(id===fileEpoch)say(e instanceof Error?e.message:'PDF не открылся.');}});
 $('clear').addEventListener('click',()=>{fileEpoch++;$('file').value='';input.value='';inputChanged();input.focus();});
 $('file').addEventListener('change',async()=>{
- const file=$('file').files[0];if(!file)return;const id=++fileEpoch;stop();
+ const file=$('file').files[0];if(!file)return;
+ // Keep the File object, but reset the picker so the same file can be selected again.
+ $('file').value='';const id=++fileEpoch;stop();
  say('Открываю документ: '+file.name);
  try{const text=await extractFile(file,m=>{if(fileEpoch===id)say(m);});if(id!==fileEpoch)return;input.value=text;inputChanged();say('Документ открыт: '+file.name+'. Можно начинать чтение.');input.focus();}
  catch(e){if(id===fileEpoch)say(e instanceof Error?e.message:'Не удалось открыть файл.');}
